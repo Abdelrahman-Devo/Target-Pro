@@ -23,6 +23,7 @@
           <div class="hero-top"><span>نسبة تحقيق التارجت</span><span id="achievementText">0%</span></div>
           <div class="progress"><i id="achievementBar"></i></div>
           <div class="hero-stats"><div><small>الإنتاج الفعلي</small><b id="totalProduction">0</b></div><div><small>التارجت المطلوب</small><b id="totalTarget">0</b></div><div><small>المتبقي</small><b id="remainingTarget">0</b></div></div>
+          <p id="fridayNote" hidden style="margin:12px 0 0;font-size:11px;opacity:.8"></p>
         </div>
         <div class="stat-grid">
           <article class="stat-card"><span class="stat-icon green">↗</span><small>إجمالي الزيادة</small><strong id="totalSurplus">0</strong><em>ملف</em></article>
@@ -101,7 +102,8 @@
           <label>عدد أيام العارضة المستحقة في الدورة<input type="number" name="leaveEntitlement" min="0" step="1"></label>
           <label>مكافأة كل يوم عارضة غير مستخدم (أيام من قيمة اليوم)<input type="number" name="unusedLeaveMultiplier" min="0" step="0.5"></label>
           <label class="switch-line"><span>احتساب الجمعة كيوم عمل مستحق</span><input type="checkbox" name="fridayPaid"></label>
-          <label class="switch-line"><span>احتساب الجمعة ضمن التارجت</span><input type="checkbox" name="fridayTarget"></label>
+          <label class="switch-line"><span>احتساب الجمعة ضمن التارجت الشهري</span><input type="checkbox" name="fridayTarget"></label>
+          <p class="muted" style="margin:-4px 0 14px">عند التشغيل تُضاف كل جمعة إلى أيام التارجت الشهري وتُحتسب بنسبة 100% من التارجت اليومي دون تسجيل إنتاج. لا يؤثر على المرتب أو الإنتاج المسجل.</p>
           <button class="primary-btn full" type="submit">حفظ الإعدادات</button>
         </form>
         <div class="settings-card">
@@ -149,6 +151,6 @@
 
   <dialog id="detailModal" class="modal"><div class="modal-head"><h2 id="detailTitle">تفاصيل الدورة</h2><button class="close-btn" data-close>×</button></div><div id="detailContent"></div><button class="secondary-btn full" data-close>إغلاق</button></dialog>
   <div class="toast" id="toast" role="status"></div>
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
