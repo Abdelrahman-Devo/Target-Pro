@@ -22,3 +22,12 @@ h1,h2,h3,p{margin-top:0}h1{font-size:25px;margin-bottom:5px;letter-spacing:-.5px
 .incentive-panel{border-color:#d7b56b55;background:linear-gradient(180deg,var(--surface),var(--surface2))}.incentive-result{display:flex;justify-content:space-between;align-items:center;background:var(--surface2);border-radius:13px;padding:13px;margin:10px 0}.incentive-result strong{font-size:23px;color:var(--primary)}.incentive-result small{font-size:10px;color:var(--muted);text-align:left;max-width:48%}.incentive-panel .breakdown-card{margin:10px 0;padding:10px 13px}.incentive-panel .break-row{padding:8px 0;font-size:11px}
 
 .slabs-details{border:1px solid var(--line);border-radius:12px;padding:11px;margin:12px 0;background:var(--surface)}.slabs-details summary{font-weight:750;color:var(--primary);cursor:pointer;font-size:12px}.slabs-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:11px}.slabs-table th,.slabs-table td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line)}.slabs-table th{color:var(--muted);background:var(--surface2)}
+
+/* نسبة الإنجاز (ملفات + Suspend + Time) */
+.hero-top #achievementText{font-size:34px;line-height:1;letter-spacing:-.5px}
+.ach-card .chart-head{align-items:flex-start}.ach-final{font-size:26px;color:var(--primary);line-height:1}
+.stack-bar{display:flex;height:13px;border-radius:10px;overflow:hidden;background:var(--surface2);margin:2px 0 14px}.stack-bar .seg{display:block;height:100%;transition:width .4s}
+.seg.files,.dot.files,.mini-progress i.files{background:var(--primary)}.seg.suspend,.dot.suspend,.mini-progress i.suspend{background:var(--accent)}.seg.time,.dot.time,.mini-progress i.time{background:#5d8fc7}body.dark .seg.time,body.dark .dot.time,body.dark .mini-progress i.time{background:#7aa9de}
+.ach-row{padding:10px 0;border-bottom:1px solid var(--line)}.ach-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:7px}.ach-top b{font-variant-numeric:tabular-nums}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:7px}
+.mini-progress{height:6px;background:var(--surface2);border-radius:6px;overflow:hidden}.mini-progress i{display:block;height:100%;border-radius:6px;transition:width .4s}.ach-row small{display:block;color:var(--muted);font-size:11px;margin-top:6px}
+.formula{background:var(--surface2);border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.7;margin:12px 0 0;text-align:center;font-variant-numeric:tabular-nums}
