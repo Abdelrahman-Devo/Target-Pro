@@ -7,7 +7,7 @@
   <meta name="description" content="Target Pro - متابعة الإنتاج والتارجت والراتب">
   <title>Target Pro | متابعة الإنتاج</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <div class="app-shell">
@@ -20,10 +20,17 @@
       <section class="page active" id="dashboardPage">
         <div class="welcome-row"><div><p class="eyebrow" id="cycleLabel">الدورة الحالية</p><h1>لوحة الأداء</h1><p class="muted" id="cycleDates">—</p></div><span class="status-pill">● نشطة</span></div>
         <div class="hero-card">
-          <div class="hero-top"><span>نسبة تحقيق التارجت</span><span id="achievementText">0%</span></div>
+          <div class="hero-top"><span>نسبة الإنجاز النهائية</span><span id="achievementText">0%</span></div>
           <div class="progress"><i id="achievementBar"></i></div>
           <div class="hero-stats"><div><small>الإنتاج الفعلي</small><b id="totalProduction">0</b></div><div><small>التارجت المطلوب</small><b id="totalTarget">0</b></div><div><small>المتبقي</small><b id="remainingTarget">0</b></div></div>
           <p id="fridayNote" hidden style="margin:12px 0 0;font-size:11px;opacity:.8"></p>
+        </div>
+        <div class="chart-card ach-card" id="achievementCard"></div>
+        <div class="stat-grid">
+          <article class="stat-card"><span class="stat-icon orange">S</span><small>إجمالي ساعات Suspend</small><strong id="suspendTotal">0</strong><em>ساعة</em></article>
+          <article class="stat-card"><span class="stat-icon blue">T</span><small>إجمالي ساعات Time</small><strong id="timeTotal">0</strong><em>ساعة</em></article>
+          <article class="stat-card"><span class="stat-icon green">▤</span><small>إجمالي الملفات المنجزة</small><strong id="filesTotal">0</strong><em>ملف</em></article>
+          <article class="stat-card"><span class="stat-icon purple">◎</span><small>المتبقي من التارجت الشهري</small><strong id="remainingMonthly">0</strong><em>ملف</em></article>
         </div>
         <div class="stat-grid">
           <article class="stat-card"><span class="stat-icon green">↗</span><small>إجمالي الزيادة</small><strong id="totalSurplus">0</strong><em>ملف</em></article>
@@ -64,7 +71,7 @@
             <input type="number" id="adminDeduction" min="0" step="1" value="0">
           </label>
           <button class="primary-btn full" id="saveQualityBtn" type="button">حفظ تقييم الجودة والخصومات</button>
-          <p class="hint">يُحسب الحافز من نسبة الإنتاج الشهري إلى التارجت الشهري المرجعي (التارجت اليومي × أيام العمل). حالة الجودة والخصومات تخص الدورة الحالية وتُحفظ في الأرشيف.</p>
+          <p class="hint">يُحسب الحافز من نسبة الإنجاز النهائية = نسبة الملفات (الإنتاج ÷ التارجت الشهري المرجعي = التارجت اليومي × أيام العمل) + نسبة Suspend + نسبة Time. حالة الجودة والخصومات تخص الدورة الحالية وتُحفظ في الأرشيف.</p>
         </div>
         <p class="hint">الحساب تقديري وفق إعداداتك وسجلات الحضور والغياب والإضافات. راجع قواعد جهة العمل قبل اعتماد الرقم النهائي.</p>
       </section>
@@ -95,6 +102,10 @@
           <label>عدد أيام العمل بالشهر<input type="number" name="workDays" min="1" max="31"></label>
           <label>التارجت اليومي الأساسي (ملف)<input type="number" name="dailyTarget" min="0"></label>
           <label>قيمة اليوم = المرتب ÷ <input type="number" name="salaryDivisor" min="1"></label>
+          <h3>معادلة نسبة الإنجاز</h3>
+          <label>معامل Suspend (النسبة = الساعات ÷ المعامل × 100)<input type="number" name="suspendDivisor" min="0.01" step="any"></label>
+          <label>معامل Time (النسبة = الساعات ÷ المعامل × 100)<input type="number" name="timeDivisor" min="0.01" step="any"></label>
+          <p class="muted" style="margin:-4px 0 14px">نسبة الإنجاز = (الملفات ÷ التارجت الشهري) + نسبة Suspend + نسبة Time. التارجت الشهري = التارجت اليومي × أيام العمل ويتغير تلقائيًا بتغيير أيهما.</p>
           <h3>الساعات الإضافية</h3>
           <label>إنتاج الساعة الإضافية (ملف)<input type="number" name="filesPerOT" min="0" step="0.5"></label>
           <label>مقابل الساعة الإضافية (جنيه)<input type="number" name="otPayPerHour" min="0" step="0.01"></label>
@@ -112,7 +123,7 @@
           <div class="button-row"><button class="secondary-btn" id="backupBtn">تصدير نسخة احتياطية</button><button class="secondary-btn" id="restoreBtn">استيراد نسخة</button><input hidden type="file" id="restoreFile" accept="application/json"></div>
           <button class="danger-btn full" id="wipeBtn">مسح جميع البيانات</button>
         </div>
-        <div class="settings-card about"><strong>Target Pro</strong><span>الإصدار 2.1.0 · يعمل محليًا على جهازك</span></div>
+        <div class="settings-card about"><strong>Target Pro</strong><span>الإصدار 2.2.0 · يعمل محليًا على جهازك</span></div>
       </section>
     </main>
 
@@ -133,6 +144,10 @@
       <label>حالة اليوم<select name="status"><option value="present">حضور</option><option value="absent">غياب</option><option value="leave">عارضة مستخدمة</option><option value="holiday">إجازة</option><option value="friday">جمعة</option></select></label>
       <label>الإنتاج الأساسي (ملف)<input type="number" name="baseProduction" min="0" value="0" required></label>
       <label>الساعات الإضافية <input type="number" name="otHours" min="0" step="0.25" value="0"></label>
+      <div class="adjust-grid">
+        <label>ساعات Suspend<input type="number" name="suspendHours" min="0" max="24" step="any" inputmode="decimal" value="0"></label>
+        <label>ساعات Time<input type="number" name="timeHours" min="0" max="24" step="any" inputmode="decimal" value="0"></label>
+      </div>
       <label>ملاحظات (اختياري)<textarea name="notes" rows="2"></textarea></label>
       <div class="calculation-preview" id="entryPreview">التارجت الأساسي: 405 ملف · إنتاج إضافي: 0 ملف</div>
       <button class="primary-btn full" type="submit">حفظ السجل</button>
@@ -151,6 +166,6 @@
 
   <dialog id="detailModal" class="modal"><div class="modal-head"><h2 id="detailTitle">تفاصيل الدورة</h2><button class="close-btn" data-close>×</button></div><div id="detailContent"></div><button class="secondary-btn full" data-close>إغلاق</button></dialog>
   <div class="toast" id="toast" role="status"></div>
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
