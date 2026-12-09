@@ -1,7 +1,7 @@
 {
   "name": "Target Pro - متابعة الإنتاج والراتب",
   "short_name": "Target Pro",
-  "description": "تطبيق عربي لمتابعة الإنتاج والتارجت والساعات الإضافية والراتب",
+  "description": "تطبيق عربي لمتابعة الإنتاج ونسبة الإنجاز (REASSIMBLE وSuspend وTime) والراتب",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
