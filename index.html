@@ -7,7 +7,7 @@
   <meta name="description" content="Target Pro - متابعة الإنتاج والتارجت والراتب">
   <title>Target Pro | متابعة الإنتاج</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <div class="app-shell">
@@ -20,27 +20,23 @@
       <section class="page active" id="dashboardPage">
         <div class="welcome-row"><div><p class="eyebrow" id="cycleLabel">الدورة الحالية</p><h1>لوحة الأداء</h1><p class="muted" id="cycleDates">—</p></div><span class="status-pill">● نشطة</span></div>
         <div class="hero-card">
-          <div class="hero-top"><span>نسبة الإنجاز النهائية</span><span id="achievementText">0%</span></div>
+          <div class="hero-top"><span>نسبة الإنجاز الإجمالية</span><span id="achievementText">0%</span></div>
           <div class="progress"><i id="achievementBar"></i></div>
-          <div class="hero-stats"><div><small>الإنتاج الفعلي</small><b id="totalProduction">0</b></div><div><small>التارجت المطلوب</small><b id="totalTarget">0</b></div><div><small>المتبقي</small><b id="remainingTarget">0</b></div></div>
-          <p id="fridayNote" hidden style="margin:12px 0 0;font-size:11px;opacity:.8"></p>
+          <div class="hero-stats"><div><small>REASSIMBLE</small><b id="heroFiles">0%</b></div><div><small>SUSPEND</small><b id="heroSuspend">0%</b></div><div><small>TIME</small><b id="heroTime">0%</b></div></div>
         </div>
         <div class="chart-card ach-card" id="achievementCard"></div>
+        <div class="chart-card ach-card" id="projectionCard"></div>
         <div class="stat-grid">
+          <article class="stat-card"><span class="stat-icon green">R</span><small>إجمالي الملفات</small><strong id="filesTotal">0</strong><em>ملف</em></article>
           <article class="stat-card"><span class="stat-icon orange">S</span><small>إجمالي ساعات Suspend</small><strong id="suspendTotal">0</strong><em>ساعة</em></article>
           <article class="stat-card"><span class="stat-icon blue">T</span><small>إجمالي ساعات Time</small><strong id="timeTotal">0</strong><em>ساعة</em></article>
-          <article class="stat-card"><span class="stat-icon green">▤</span><small>إجمالي الملفات المنجزة</small><strong id="filesTotal">0</strong><em>ملف</em></article>
-          <article class="stat-card"><span class="stat-icon purple">◎</span><small>المتبقي من التارجت الشهري</small><strong id="remainingMonthly">0</strong><em>ملف</em></article>
-        </div>
-        <div class="stat-grid">
-          <article class="stat-card"><span class="stat-icon green">↗</span><small>إجمالي الزيادة</small><strong id="totalSurplus">0</strong><em>ملف</em></article>
-          <article class="stat-card"><span class="stat-icon orange">◷</span><small>الساعات الإضافية</small><strong id="totalOT">0</strong><em>ساعة</em></article>
+          <article class="stat-card"><span class="stat-icon purple">◎</span><small>أيام العمل المتبقية</small><strong id="daysLeft">0</strong><em>يوم</em></article>
           <article class="stat-card"><span class="stat-icon blue">▦</span><small>أيام الحضور</small><strong id="attendanceDays">0</strong><em>يوم</em></article>
           <article class="stat-card"><span class="stat-icon purple">ج</span><small>الراتب المتوقع</small><strong id="salaryNet">0</strong><em>جنيه</em></article>
         </div>
         <div class="section-heading"><div><h2>ملخص الإنتاج</h2><p class="muted">أداء الدورة الحالية</p></div><button class="text-btn" data-page="reportsPage">التقارير ←</button></div>
-        <div class="chart-card"><div class="chart-head"><strong>الإنتاج اليومي</strong><span class="legend"><i></i> الإنتاج</span></div><div id="productionChart" class="bar-chart"><p class="muted">سجّل إنتاجك لعرض الرسم البياني</p></div></div>
-        <div class="quick-actions"><button class="primary-btn" data-open="entryModal">＋ تسجيل إنتاج اليوم</button><button class="secondary-btn" id="newCycleBtn">↻ بداية دورة جديدة</button></div>
+        <div class="chart-card"><div class="chart-head"><strong>ملفات REASSIMBLE اليومية</strong><span class="legend"><i></i> الملفات</span></div><div id="productionChart" class="bar-chart"><p class="muted">سجّل إنتاجك لعرض الرسم البياني</p></div></div>
+        <div class="quick-actions"><button class="primary-btn" data-open="entryModal">＋ تسجيل بيانات اليوم</button><button class="secondary-btn" id="newCycleBtn">↻ بداية دورة جديدة</button></div>
       </section>
 
       <section class="page" id="entriesPage">
@@ -71,22 +67,23 @@
             <input type="number" id="adminDeduction" min="0" step="1" value="0">
           </label>
           <button class="primary-btn full" id="saveQualityBtn" type="button">حفظ تقييم الجودة والخصومات</button>
-          <p class="hint">يُحسب الحافز من نسبة الإنجاز النهائية = نسبة الملفات (الإنتاج ÷ التارجت الشهري المرجعي = التارجت اليومي × أيام العمل) + نسبة Suspend + نسبة Time. حالة الجودة والخصومات تخص الدورة الحالية وتُحفظ في الأرشيف.</p>
+          <p class="hint">يُحسب الحافز من نسبة الإنجاز النهائية = نسبة REASSIMBLE + نسبة SUSPEND + نسبة TIME. حالة الجودة والخصومات تخص الدورة الحالية وتُحفظ في الأرشيف.</p>
         </div>
-        <p class="hint">الحساب تقديري وفق إعداداتك وسجلات الحضور والغياب والإضافات. راجع قواعد جهة العمل قبل اعتماد الرقم النهائي.</p>
+        <p class="hint">الحساب تقديري وفق إعداداتك وسجلات الحضور والغياب. راجع قواعد جهة العمل قبل اعتماد الرقم النهائي.</p>
       </section>
 
       <section class="page" id="reportsPage">
         <div class="page-title"><div><p class="eyebrow">تحليل الأداء</p><h1>التقارير</h1></div><button class="secondary-btn compact" id="printBtn">طباعة / PDF</button></div>
+        <p class="print-head" id="printHeader"></p>
         <div class="stat-grid report-stats">
-          <article class="stat-card"><small>متوسط الإنتاج</small><strong id="avgProduction">0</strong><em>ملف / يوم</em></article>
-          <article class="stat-card"><small>إجمالي العجز</small><strong id="totalDeficit">0</strong><em>ملف</em></article>
-          <article class="stat-card"><small>أفضل يوم</small><strong id="bestDay">—</strong><em id="bestDayValue">0 ملف</em></article>
-          <article class="stat-card"><small>إجمالي ساعات إضافية</small><strong id="reportOT">0</strong><em>ساعة</em></article>
+          <article class="stat-card"><small>نسبة REASSIMBLE</small><strong id="rpFiles">0%</strong></article>
+          <article class="stat-card"><small>نسبة SUSPEND</small><strong id="rpSuspend">0%</strong></article>
+          <article class="stat-card"><small>نسبة TIME</small><strong id="rpTime">0%</strong></article>
+          <article class="stat-card"><small>نسبة الإنجاز النهائية</small><strong id="rpFinal">0%</strong></article>
         </div>
-        <div class="chart-card"><div class="chart-head"><strong>الإنتاج مقابل التارجت</strong></div><div id="reportChart" class="bar-chart"></div></div>
-        <div class="section-heading"><h2>ملخص الدورة</h2></div><div id="reportSummary" class="breakdown-card"></div>
-        <button class="secondary-btn full" id="exportCsvBtn">تصدير بيانات الدورة CSV</button>
+        <div class="section-heading"><h2>ملخص الفترة</h2></div><div id="reportSummary" class="breakdown-card"></div>
+        <div class="section-heading"><h2>تفاصيل كل يوم</h2></div><div id="reportDays" class="chart-card"></div>
+        <div class="button-row report-actions"><button class="secondary-btn" id="exportCsvBtn">تصدير CSV</button><button class="secondary-btn" id="exportJsonBtn">تصدير JSON</button></div>
       </section>
 
       <section class="page" id="archivePage">
@@ -97,33 +94,31 @@
       <section class="page" id="settingsPage">
         <div class="page-title"><div><p class="eyebrow">تخصيص التطبيق</p><h1>الإعدادات</h1></div></div>
         <form id="settingsForm" class="settings-card">
-          <h3>إعدادات العمل والراتب</h3>
+          <h3>أهداف نسبة الإنجاز (EMS)</h3>
+          <label>هدف REASSIMBLE (ملف)<input type="number" name="filesTarget" min="1" step="any" inputmode="decimal"></label>
+          <label>هدف SUSPEND (ساعة)<input type="number" name="suspendTarget" min="0.01" step="any" inputmode="decimal"></label>
+          <label>هدف TIME (ساعة)<input type="number" name="timeTarget" min="0.01" step="any" inputmode="decimal"></label>
+          <p class="muted" style="margin:-4px 0 14px">نسبة كل عنصر = الإجمالي ÷ الهدف × 100، والنسبة النهائية = مجموع النسب الثلاث.</p>
+          <h3>الدورة الحالية</h3>
+          <label>تاريخ بداية الدورة<input type="date" name="cycleStart" required></label>
+          <label>تاريخ نهاية الدورة (اتركه فارغًا ليكون شهرًا من البداية)<input type="date" name="cycleEnd"></label>
+          <h3>الراتب</h3>
           <label>المرتب الأساسي (جنيه)<input type="number" name="baseSalary" min="0" step="0.01"></label>
-          <label>عدد أيام العمل بالشهر<input type="number" name="workDays" min="1" max="31"></label>
-          <label>التارجت اليومي الأساسي (ملف)<input type="number" name="dailyTarget" min="0"></label>
           <label>قيمة اليوم = المرتب ÷ <input type="number" name="salaryDivisor" min="1"></label>
-          <h3>معادلة نسبة الإنجاز</h3>
-          <label>معامل Suspend (النسبة = الساعات ÷ المعامل × 100)<input type="number" name="suspendDivisor" min="0.01" step="any"></label>
-          <label>معامل Time (النسبة = الساعات ÷ المعامل × 100)<input type="number" name="timeDivisor" min="0.01" step="any"></label>
-          <p class="muted" style="margin:-4px 0 14px">نسبة الإنجاز = (الملفات ÷ التارجت الشهري) + نسبة Suspend + نسبة Time. التارجت الشهري = التارجت اليومي × أيام العمل ويتغير تلقائيًا بتغيير أيهما.</p>
-          <h3>الساعات الإضافية</h3>
-          <label>إنتاج الساعة الإضافية (ملف)<input type="number" name="filesPerOT" min="0" step="0.5"></label>
-          <label>مقابل الساعة الإضافية (جنيه)<input type="number" name="otPayPerHour" min="0" step="0.01"></label>
           <h3>العارضة والإجازات</h3>
           <label>عدد أيام العارضة المستحقة في الدورة<input type="number" name="leaveEntitlement" min="0" step="1"></label>
           <label>مكافأة كل يوم عارضة غير مستخدم (أيام من قيمة اليوم)<input type="number" name="unusedLeaveMultiplier" min="0" step="0.5"></label>
           <label class="switch-line"><span>احتساب الجمعة كيوم عمل مستحق</span><input type="checkbox" name="fridayPaid"></label>
-          <label class="switch-line"><span>احتساب الجمعة ضمن التارجت الشهري</span><input type="checkbox" name="fridayTarget"></label>
-          <p class="muted" style="margin:-4px 0 14px">عند التشغيل تُضاف كل جمعة إلى أيام التارجت الشهري وتُحتسب بنسبة 100% من التارجت اليومي دون تسجيل إنتاج. لا يؤثر على المرتب أو الإنتاج المسجل.</p>
           <button class="primary-btn full" type="submit">حفظ الإعدادات</button>
         </form>
         <div class="settings-card">
           <h3>البيانات والنسخ الاحتياطي</h3>
           <p class="muted">احتفظ بنسخة احتياطية دورية من بياناتك على جهازك.</p>
           <div class="button-row"><button class="secondary-btn" id="backupBtn">تصدير نسخة احتياطية</button><button class="secondary-btn" id="restoreBtn">استيراد نسخة</button><input hidden type="file" id="restoreFile" accept="application/json"></div>
+          <div id="preBackupWrap" hidden><p class="muted" style="margin-top:12px">حُفظت تلقائيًا نسخة من بياناتك كما كانت قبل التحويل لنظام EMS.</p><button class="secondary-btn full" id="preBackupBtn" type="button">تنزيل نسخة ما قبل التحديث</button></div>
           <button class="danger-btn full" id="wipeBtn">مسح جميع البيانات</button>
         </div>
-        <div class="settings-card about"><strong>Target Pro</strong><span>الإصدار 2.2.0 · يعمل محليًا على جهازك</span></div>
+        <div class="settings-card about"><strong>Target Pro</strong><span>الإصدار 3.0.0 (نظام EMS) · يعمل محليًا على جهازك</span></div>
       </section>
     </main>
 
@@ -142,14 +137,13 @@
       <input type="hidden" name="entryId">
       <label>التاريخ<input type="date" name="date" required></label>
       <label>حالة اليوم<select name="status"><option value="present">حضور</option><option value="absent">غياب</option><option value="leave">عارضة مستخدمة</option><option value="holiday">إجازة</option><option value="friday">جمعة</option></select></label>
-      <label>الإنتاج الأساسي (ملف)<input type="number" name="baseProduction" min="0" value="0" required></label>
-      <label>الساعات الإضافية <input type="number" name="otHours" min="0" step="0.25" value="0"></label>
+      <label>ملفات REASSIMBLE<input type="number" name="baseProduction" min="0" step="any" inputmode="decimal" value="0" required></label>
       <div class="adjust-grid">
-        <label>ساعات Suspend<input type="number" name="suspendHours" min="0" max="24" step="any" inputmode="decimal" value="0"></label>
-        <label>ساعات Time<input type="number" name="timeHours" min="0" max="24" step="any" inputmode="decimal" value="0"></label>
+        <label>ساعات SUSPEND<input type="number" name="suspendHours" min="0" max="24" step="any" inputmode="decimal" value="0"></label>
+        <label>ساعات TIME<input type="number" name="timeHours" min="0" max="24" step="any" inputmode="decimal" value="0"></label>
       </div>
       <label>ملاحظات (اختياري)<textarea name="notes" rows="2"></textarea></label>
-      <div class="calculation-preview" id="entryPreview">التارجت الأساسي: 405 ملف · إنتاج إضافي: 0 ملف</div>
+      <div class="calculation-preview" id="entryPreview"></div>
       <button class="primary-btn full" type="submit">حفظ السجل</button>
     </form>
   </dialog>
@@ -166,6 +160,6 @@
 
   <dialog id="detailModal" class="modal"><div class="modal-head"><h2 id="detailTitle">تفاصيل الدورة</h2><button class="close-btn" data-close>×</button></div><div id="detailContent"></div><button class="secondary-btn full" data-close>إغلاق</button></dialog>
   <div class="toast" id="toast" role="status"></div>
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>
